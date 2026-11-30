@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Avance PROYECTA - Grupo 502</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f6f9; padding: 16px; color: #222; }
+        .caja { max-width: 500px; margin: auto; background: #fff; padding: 18px; border-radius: 8px; border: 1px solid #ccc; }
+        h3 { color: #004085; margin-bottom: 10px; }
+        input, button { width: 100%; padding: 8px; margin-top: 8px; border-radius: 4px; border: 1px solid #bbb; }
+        button { background: #004085; color: #fff; font-weight: bold; border: none; cursor: pointer; }
+        #resultadoAvance { margin-top: 12px; padding: 10px; background: #eef4ff; border-radius: 4px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h3>🛠️ Reto de Depuración - Actividad 1 y 2</h3>
+        <input type="text" id="nombreProyecto" placeholder="Nombre del proyecto (ej. Agenda Link)">
+        <button onclick="mostrarAvance()">Registrar Avance</button>
+        <div id="resultadoAvance">Esperando registro...</div>
+    </div>
+
+    <script>
+        function mostrarAvance() {
+            // ERROR INTENCIONAL: el id en el HTML es "nombreProyecto", no "proyectoNombre"
+            const texto = document.getElementById("nombreProyecto").value.trim();
+            const salida = document.getElementById("resultadoAvance");
+
+            if (!texto) {
+                salida.innerHTML = "⚠️ Escribe el nombre de tu proyecto antes de continuar.";
+                return;
+            }
+            salida.innerHTML = `✅ Proyecto <strong>${texto}</strong>: Actividad 1 en PDF y Actividad 2 iniciada.`;
+        }
+    </script>
+</body>
+</html>
